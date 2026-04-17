@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mark Attendance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class ="container">
+         <div class ="card">
+
+<h2>Mark Attendance</h2>
+
+<form method="POST">
+
+    <label>Select Student:</label><br>
+    <select name="student_id">
+        {% for s in students %}
+        <option value="{{ s[0] }}">{{ s[1] }}</option>
+        {% endfor %}
+    </select><br><br>
+
+    <label>Select Class:</label><br>
+    <select name="class_id">
+        {% for c in classes %}
+        <option value="{{ c[0] }}">{{ c[1] }}</option>
+        {% endfor %}
+    </select><br><br>
+
+    <label>Status:</label><br>
+    <select name="status">
+        <option value="Present">Present</option>
+        <option value="Absent">Absent</option>
+    </select><br><br>
+    <label>Remark:</label>
+    <select name="remark">
+        <option value="">None</option>
+        <option value="Late">Late </option>
+    </select>
+    
+
+    <button type="submit">Submit</button>
+
+</form>
+
+<br>
+<a href="/teacher_dashboard">Back</a>
+         </div>
+    </div>
+
+</body>
+</html>

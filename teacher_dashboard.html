@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teacher Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class ="container">
+         <div class ="card">
+
+        <p style="font-style:italic;">"Great teachers build systems, not just records 📊"</p>
+
+
+
+
+<h3>Available Classes</h3>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>ID</th>
+        <th>Class Name</th>
+    </tr>
+
+    {% for cls in classes %}
+    <tr>
+        <td>{{ cls[0] }}</td>
+        <td>{{ cls[1] }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<br>
+<a href="/mark_attendance">Mark Attendance</a><br><br>
+
+<a href="/">Logout</a>
+
+         </div>
+    </div>
+
+</body>
+</html>

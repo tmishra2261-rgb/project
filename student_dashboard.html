@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class ="container">
+         <div class ="card">
+
+<h2>Student Dashboard</h2>
+
+<h3>Your Attendance</h3>
+
+<table border="1" cellpadding="10">
+    <h3>Total Classes: {{ total }}</h3>
+<h3>Present: {{ present }}</h3>
+<h3>Attendance %: {{ percentage }}%</h3>
+{% if percentage < 75 %}
+    <h3 style="color:red;">⚠ Low Attendance!</h3>
+{% else %}
+    <h3 style="color:green;">Solid! Tum consistent ho💯👍</h3>
+{% endif %}
+<br>
+    <tr>
+        <th>ID</th>
+        <th>Student ID</th>
+        <th>Class ID</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Remarks</th>
+    </tr>
+
+    {% for row in data %}
+    <tr>
+        <td>{{ row[0] }}</td>
+        <td>{{ row[1] }}</td>
+        <td>{{ row[2] }}</td>
+        <td>{{ row[3] }}</td>
+        <td>{{ row[4] }}</td>
+        <td>{{ row[5] }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<br>
+
+<a href="/">Logout</a>
+            </div>
+        </div>
+
+</body>
+</html>
